@@ -33,3 +33,7 @@ public/index.html
 .gitignore
 package-lock.json
 build.zip
+
+# Cloudflare
+.wrangler/
+.dev.vars
