@@ -1,9 +1,11 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Box, Fab, Zoom, useTheme, useScrollTrigger } from "@mui/material";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
 export default function BackToTop() {
     const theme = useTheme();
+    const { t } = useTranslation();
     const handleClick = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -17,7 +19,6 @@ export default function BackToTop() {
         <Zoom in={trigger}>
             <Box
                 onClick={handleClick}
-                role="BackToTop"
                 sx={{
                     position: "fixed",
                     bottom: "4vh",
@@ -31,7 +32,7 @@ export default function BackToTop() {
             >
                 <Fab
                     size="large"
-                    aria-label="scroll back to top"
+                    aria-label={t("a11y.backToTop")}
                     sx={{
                         fontSize: "11px",
                         padding: "0",

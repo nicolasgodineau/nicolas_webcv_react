@@ -6,7 +6,7 @@ import FR from "../images/icons/FR.png";
 import EN from "../images/icons/EN.png";
 
 export default function LanguageSelect() {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
     const [selectedLanguage, setSelectedLanguage] = useState(i18n.language);
     const [anchorEl, setAnchorEl] = useState(null);
 
@@ -45,7 +45,7 @@ export default function LanguageSelect() {
         >
             <IconButton
                 size="small"
-                aria-label="change language"
+                aria-label={t("a11y.changeLanguage")}
                 aria-controls="menu-appbar"
                 aria-haspopup="true"
                 onClick={handleMenu}
@@ -53,11 +53,7 @@ export default function LanguageSelect() {
             >
                 <img
                     src={selectedLanguage === "en" ? EN : FR}
-                    alt={
-                        selectedLanguage === "en"
-                            ? "English Flag"
-                            : "French Flag"
-                    }
+                    alt=""
                     style={{
                         width: "20px",
                         height: "20px",
@@ -107,8 +103,7 @@ export default function LanguageSelect() {
                 >
                     <img
                         src={EN}
-                        aria-label="english langue"
-                        alt="English Flag"
+                        alt=""
                         style={{
                             marginRight: "8px",
                             width: "20px",
@@ -132,8 +127,7 @@ export default function LanguageSelect() {
                 >
                     <img
                         src={FR}
-                        aria-label="french langue"
-                        alt="French Flag"
+                        alt=""
                         style={{
                             marginRight: "8px",
                             width: "20px",
@@ -147,7 +141,7 @@ export default function LanguageSelect() {
                             fontFamily: "Lato, sans-serif",
                         }}
                     >
-                        Francais
+                        Français
                     </Typography>
                 </MenuItem>
             </Menu>

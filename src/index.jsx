@@ -24,6 +24,17 @@ i18n
         },
     });
 
+// Met à jour la langue de la page et la méta description à chaque changement de langue
+i18n.on("languageChanged", () => {
+    document.documentElement.lang = i18n.resolvedLanguage;
+    const description = i18n.t("meta.description");
+    document
+        .querySelectorAll(
+            'meta[name="description"], meta[property="og:description"]',
+        )
+        .forEach((meta) => meta.setAttribute("content", description));
+});
+
 const root = createRoot(document.getElementById("root"));
 root.render(
     <React.StrictMode>

@@ -16,7 +16,7 @@ export default function WheelProject() {
     const viewBox = isMdScreen ? "19 19 62 60" : "20 20 60 60";
 
     const scrollToPortfolio = () => {
-        const portfolioElement = document.getElementById("#portfolio");
+        const portfolioElement = document.getElementById("portfolio");
         if (portfolioElement) {
             portfolioElement.scrollIntoView({ behavior: "smooth" });
         }

@@ -31,7 +31,7 @@ export default function Portfolio({ AosEffect, AosDelay }) {
             data={dataHeader}
             AosEffect={AosEffect}
             AosDelay={AosDelay}
-            id="#portfolio"
+            id="portfolio"
         >
             {Object.entries(dataSection?.projets).map(
                 ([projetKey, projet], index) => {
@@ -71,15 +71,17 @@ export default function Portfolio({ AosEffect, AosDelay }) {
                             >
                                 {t(subtitleKey)}
                             </Typography>
-                            <Typography
-                                component="p"
-                                variant="body1"
-                                sx={{
-                                    color: theme.palette.grey[400],
-                                }}
-                            >
-                                {t(descriptionKey)}
-                            </Typography>
+                            {t(descriptionKey) && (
+                                <Typography
+                                    component="p"
+                                    variant="body1"
+                                    sx={{
+                                        color: theme.palette.grey[400],
+                                    }}
+                                >
+                                    {t(descriptionKey)}
+                                </Typography>
+                            )}
                             <Gallery projet={projet} dossier={projetKey} />
                             {index !==
                             Object.keys(dataSection?.projets).length - 1 ? (

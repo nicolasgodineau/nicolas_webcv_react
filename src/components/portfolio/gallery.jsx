@@ -48,36 +48,45 @@ export default function Gallery({ projet, dossier }) {
             >
                 {Array.from({ length: projet.img }, (_, index) => {
                     const delay = (index + 1) * 200;
+                    const altParams = {
+                        alt: t(`portfolio.projets.${dossier}.textAlt`),
+                        n: index + 1,
+                    };
+                    const openImage = () =>
+                        handleImageClick({
+                            img: images[`../../images/portfolio/${dossier}/img_${index + 1}.webp`],
+                            alt: t("a11y.imageAlt", altParams),
+                        });
 
                     return (
                         <ImageListItem
                             component="li"
                             key={index}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={t("a11y.openImage", altParams)}
                             sx={{
                                 cursor: "pointer",
                                 margin: 0,
                                 objectFit: "contain",
                             }}
-                            onClick={() =>
-                                handleImageClick({
-                                    img: images[`../../images/portfolio/${dossier}/img_${index + 1}.webp`],
-                                    alt: `${t(
-                                        `portfolio.projets.${dossier}.title`
-                                    )}${index + 1}`,
-                                })
-                            }
+                            onClick={openImage}
+                            onKeyDown={(event) => {
+                                // Ouvre l'image au clavier (Entrée ou Espace)
+                                if (event.key === "Enter" || event.key === " ") {
+                                    event.preventDefault();
+                                    openImage();
+                                }
+                            }}
                             data-aos="fade-left"
                             data-aos-delay={delay}
                         >
                             <img
                                 src={images[`../../images/portfolio/${dossier}/thumbnails_${index + 1}.webp`]}
-                                alt={`${t(
-                                    `portfolio.projets.${dossier}.title`
-                                )}${index + 1}`}
+                                alt={t("a11y.imageAlt", altParams)}
                                 loading="lazy"
-                                sx={{
+                                style={{
                                     height: "100%",
-                                    cursor: "pointer",
                                     objectFit: "contain",
                                 }}
                             />
@@ -124,13 +133,14 @@ export default function Gallery({ projet, dossier }) {
                             },
                         }}
                         variant="text"
-                        onClick={handleCloseModal}
+                        aria-label={t("a11y.close")}
+                        onClick={handleCloseModalContent}
                     >
                         <CloseIcon />
                     </IconButton>
                     <img
                         src={selectedImage?.img}
-                        alt={t(`portfolio.projets.${dossier}.title`)}
+                        alt={selectedImage?.alt}
                         style={{
                             maxHeight: "70vh",
                             maxWidth: "100%",

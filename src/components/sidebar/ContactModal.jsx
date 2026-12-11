@@ -167,7 +167,7 @@ export default function ContactModal({ toggleContent, dimensions }) {
                         }}
                         render={({ field }) => (
                             <TextField
-                                label="Email"
+                                label={t("personalInformations.email")}
                                 variant="filled"
                                 fullWidth
                                 margin="normal"
@@ -310,6 +310,7 @@ export default function ContactModal({ toggleContent, dimensions }) {
                         },
                     }}
                     variant="text"
+                    aria-label={t("a11y.close")}
                     onClick={handleClick}
                 >
                     <CloseIcon />
@@ -317,6 +318,7 @@ export default function ContactModal({ toggleContent, dimensions }) {
                 <Confetti active={isConfettiActive} />
                 <IconButton
                     type="submit"
+                    aria-label={t("a11y.send")}
                     disabled={isSubmitting || isFormSubmitted}
                     sx={{
                         padding: "12px 44px",

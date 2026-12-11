@@ -33,6 +33,7 @@
         ],
         "textCallToAction": "contact me !",
         "fromName": "Firstname & name",
+        "email": "Email",
         "send": "Send",
         "sendSucces": "Your message has been sent !",
         "sendError": "Something went wrong, please try again.",
@@ -361,43 +362,42 @@
                 "subtitle": "Create a static website with Laravel.",
                 "description": "The project must have at least 4 routes pointed to the controller.\nHave a form and use the POST method.\nProcess the received data and display it on a page.\nWork with a 'Master' file and use 'blade' for views.",
                 "img": 3,
-                "textAlt": "Projet house on Mars"
+                "textAlt": "House on Mars project"
             },
             "faceMaisonneuve": {
                 "title": "FaceMaisonneuve Project",
                 "subtitle": "Create a student discussion website.",
                 "description": "Generate 15 cities, 100 students, and 10 articles using Faker Factory.\nImplement methods to display, create, modify, and delete a student and/or article.\nCreate a login page with encrypted password.\nSet up a multilingual system.",
                 "img": 5,
-                "textAlt": "Projet house on Mars"
+                "textAlt": "FaceMaisonneuve project"
             },
             "meteo": {
                 "title": "Weather Project",
                 "subtitle": "Create a single page application with REST",
                 "description": "Create a nodeJS server.\nRetrieve data from an API of our choice.\nUpdate the JSON file when the server is launched.\nCreate pages to display different information returned by the API.",
                 "img": 3,
-                "textAlt": "Projet house on Mars"
+                "textAlt": "Weather project"
             },
             "stampee": {
                 "title": "Stampee Project",
                 "subtitle": "Create a multi-page auction site.",
                 "description": "Create visual identity, HTML and CSS pages, and a database.\nThe project should be MVC-based but without a framework.\nAbility to create an account, modify it, create an ad, and bid on sales.",
                 "img": 4,
-                "textAlt": "Projet house on Mars"
+                "textAlt": "Stampee project"
             },
             "noemie": {
                 "title": "Professional Makeup Artist Website",
                 "subtitle": "Created with WordPress.",
                 "description": "",
-
                 "img": 3,
-                "textAlt": "Projet house on Mars"
+                "textAlt": "Professional makeup website"
             },
             "photographie": {
                 "title": "Personal Photography Website",
                 "subtitle": "Created with VueJs and TailwindCss",
                 "description": "",
                 "img": 3,
-                "textAlt": "Projet house on Mars"
+                "textAlt": "Personal photography website"
             }
         }
     },
@@ -405,5 +405,16 @@
         "line1": "Made by me, for me!",
         "line2": "I am aware that the hue of green is very similar to the one used by Spotify.",
         "line3": "However, I have no control on the fact that they draw their inspiration from my creativity..."
+    },
+    "a11y": {
+        "changeLanguage": "Change language",
+        "backToTop": "Scroll back to top",
+        "close": "Close",
+        "send": "Send message",
+        "imageAlt": "{{alt}} – image {{n}}",
+        "openImage": "Enlarge: {{alt}} – image {{n}}"
+    },
+    "meta": {
+        "description": "I design and code beautifully simple things and I love what I do. Just simple like that!"
     }
 }

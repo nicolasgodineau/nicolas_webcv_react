@@ -102,7 +102,7 @@ export default function Header({ icon, data }) {
                     />
                 )}
                 <Typography
-                    component="h1"
+                    component="p"
                     variant="body2"
                     sx={{
                         color: theme.palette.grey[100],

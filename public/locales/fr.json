@@ -33,6 +33,7 @@
         ],
         "textCallToAction": "contactez-moi !",
         "fromName": "Prénom & nom",
+        "email": "E-mail",
         "send": "",
         "sendSucces": "Votre message a été envoyé avec succès !",
         "sendError": "Une erreur est survenue, merci de réessayer.",
@@ -402,5 +403,16 @@
         "line1": "Fait par moi, pour moi!",
         "line2": "Je suis conscient que la teinte de vert est très similaire à celle utilisée par Spotify.",
         "line3": "Cependant, je n'ai aucun contrôle sur le fait qu'ils puisent leurs inspirations dans ma créativité..."
+    },
+    "a11y": {
+        "changeLanguage": "Changer de langue",
+        "backToTop": "Retour en haut de la page",
+        "close": "Fermer",
+        "send": "Envoyer le message",
+        "imageAlt": "{{alt}} – image {{n}}",
+        "openImage": "Agrandir : {{alt}} – image {{n}}"
+    },
+    "meta": {
+        "description": "Je conçois et code des choses simples et belles, et j'aime ce que je fais. Tout simplement !"
     }
 }
