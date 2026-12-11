@@ -35,6 +35,7 @@
         "fromName": "Firstname & name",
         "send": "Send",
         "sendSucces": "Your message has been sent !",
+        "sendError": "Something went wrong, please try again.",
         "required": "This field is required",
         "invalideEmail": "Invalid email address",
         "noPrint": "Printing not recommended",

@@ -11,14 +11,13 @@ import {
     TextField,
     Typography,
 } from "@mui/material";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import CloseIcon from "@mui/icons-material/Close";
 import SendIcon from "@mui/icons-material/Send";
 
 export default function ContactModal({ toggleContent, dimensions }) {
     const [isConfettiActive, setConfettiActive] = useState(false);
     const [isFormSubmitted, setIsFormSubmitted] = useState(false);
-    const [open, setOpen] = useState(false);
+    const [sendError, setSendError] = useState(false);
 
     const { t } = useTranslation();
 
@@ -26,45 +25,14 @@ export default function ContactModal({ toggleContent, dimensions }) {
         toggleContent();
     };
 
-    const validate = (values) => {
-        const errors = {};
-        const requiredFields = ["name", "email", "message"];
-        requiredFields.forEach((field) => {
-            if (!values[field]) {
-                errors[field] = "Required";
-            }
-        });
-        if (
-            values.email &&
-            !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.email)
-        ) {
-            errors.email = "Invalid email address";
-        }
-        return errors;
-    };
-
     const {
         handleSubmit,
         control,
         reset,
-        formState: { errors },
-    } = useForm({ validate });
+        formState: { errors, isSubmitting },
+    } = useForm();
 
-    const onSubmit = (data) => {
-        const formData = new FormData();
-        Object.keys(data).forEach((key) => {
-            formData.append(key, data[key]);
-        });
-
-        fetch(
-            "https://public.herotofu.com/v1/9afc0bf0-2061-11ee-8025-97a9fb2f29da",
-            {
-                method: "POST",
-                body: formData,
-            },
-        ).catch((error) => {
-            console.log("error:", error);
-        });
+    const showSuccess = () => {
         setIsFormSubmitted(true); // Met à jour l'état pour indiquer que le formulaire a été soumis
         reset(); // Réinitialise les valeurs du formulaire à leurs valeurs par défaut
         setConfettiActive(true);
@@ -76,10 +44,39 @@ export default function ContactModal({ toggleContent, dimensions }) {
         }, 2000); // Durée en millisecondes de l'animation de confettis puis ferme la modale
     };
 
+    const onSubmit = async ({ website, ...data }) => {
+        setSendError(false);
+
+        // Champ piège (honeypot) : rempli uniquement par les robots, on simule un succès sans envoyer
+        if (website) {
+            showSuccess();
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "https://public.herotofu.com/v1/9afc0bf0-2061-11ee-8025-97a9fb2f29da",
+                {
+                    method: "POST",
+                    headers: {
+                        Accept: "application/json",
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(data),
+                },
+            );
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            showSuccess();
+        } catch (error) {
+            console.error("error:", error);
+            setSendError(true); // Conserve la saisie pour permettre un nouvel essai
+        }
+    };
+
     return (
         <FormControl
-            open={open}
-            onClose={() => setOpen(false)}
             sx={{
                 width: dimensions.width,
                 height: dimensions.height,
@@ -257,6 +254,37 @@ export default function ContactModal({ toggleContent, dimensions }) {
                             />
                         )}
                     />
+                    <Controller
+                        name="website"
+                        control={control}
+                        defaultValue=""
+                        render={({ field }) => (
+                            <Box
+                                component="input"
+                                type="text"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                {...field}
+                                sx={{
+                                    position: "absolute",
+                                    left: "-9999px",
+                                    width: 1,
+                                    height: 1,
+                                    opacity: 0,
+                                }}
+                            />
+                        )}
+                    />
+                    {sendError && (
+                        <Typography
+                            variant="body2"
+                            color={theme.palette.danger}
+                            role="alert"
+                        >
+                            {t("personalInformations.sendError")}
+                        </Typography>
+                    )}
                 </Box>
             )}
             <Box
@@ -289,6 +317,7 @@ export default function ContactModal({ toggleContent, dimensions }) {
                 <Confetti active={isConfettiActive} />
                 <IconButton
                     type="submit"
+                    disabled={isSubmitting || isFormSubmitted}
                     sx={{
                         padding: "12px 44px",
                         borderRadius: 5,
@@ -302,10 +331,9 @@ export default function ContactModal({ toggleContent, dimensions }) {
                         },
                     }}
                     variant="text"
-                    startIcon={<MailOutlineIcon />}
                 >
                     <SendIcon />
-                </IconButton>{" "}
+                </IconButton>
             </Box>
         </FormControl>
     );

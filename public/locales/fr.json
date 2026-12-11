@@ -35,6 +35,7 @@
         "fromName": "Prénom & nom",
         "send": "",
         "sendSucces": "Votre message a été envoyé avec succès !",
+        "sendError": "Une erreur est survenue, merci de réessayer.",
         "required": "Ce champ est obligatoire",
         "invalideEmail": "Adresse e-mail invalide",
         "noPrint": "Impression déconseillée",
